@@ -8,7 +8,7 @@ Docker STF は、任意言語のコンテナとして実装する State Transiti
 - **stdin:** JSON 入力
 - **stdout:** `{"output": ...}`
 - **stderr:** エラーメッセージ
-- **シークレット:** 実行時に環境変数として注入（値は API 経由で書き込み専用）
+- **シークレット:** 実行時に環境変数として注入 (値は API 経由で書き込み専用)
 
 d6e 非依存の普通のコンテナなので、ローカル `docker run` で単体テストできます。
 
@@ -28,15 +28,15 @@ npx skills add d6e-ai/d6e-plugin-skills --skill '*' -y
 
 ## 典型フロー
 
-1. スキルでコード生成（Dockerfile / エントリポイント / README）
+1. スキルでコード生成 (Dockerfile / エントリポイント / README)
 2. ローカルで `docker build` → `docker run` して stdin/stdout を確認
-3. レジストリ（ghcr.io / Docker Hub 等）へ公開
-4. d6e コンソールまたは API で STF として登録（`runtime: docker`）
+3. レジストリ (ghcr.io / Docker Hub 等) へ公開
+4. d6e コンソールまたは API で STF として登録 (`runtime: docker`)
 5. 必要なら [Plugin](/ja-jp/guides/plugins/) の `template.yaml` に含めて配布
 
 ## いつ Docker STF を選ぶか
 
-| 選ぶ | JS STF（QuickJS）で足りる |
+| 選ぶ | JS STF (QuickJS) で足りる |
 |---|---|
 | 任意言語・重い計算・ネイティブ依存 | 単純な SQL 変換・集計 |
 | 外部ネットワーク / 外部 DB への明示接続 | ワークスペース SQL だけで完結 |

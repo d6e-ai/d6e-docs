@@ -5,7 +5,7 @@ description: コンソール → Plugin → Docker STF → カスタムフロン
 
 d6e はビッグバン導入を要求しません。やりたいことに合わせて、次の段階のどこで止めても動くシステムが残ります。
 
-## 先に Skills を入れる（推奨）
+## 先に Skills を入れる (推奨)
 
 Cursor / Claude Code / Codex に設計や質問をさせる場合、およびカスタムフロントエンドを作る場合は、**3 リポジトリのスキルをすべて**入れてください。片方だけでは境界を誤解しやすいです。
 
@@ -24,9 +24,9 @@ npx skills add d6e-ai/d6e-custom-frontend-skills --skill '*' -y
   ├─ Yes → コンソールのみで十分
   └─ No / 振る舞いを再現したい
          ├─ コンソール UX のまま配布したい → Plugin
-         ├─ 重い処理・任意言語・外部NW → Docker STF（Plugin に含めても可）
+         ├─ 重い処理・任意言語・外部NW → Docker STF (Plugin に含めても可)
          └─ 専用 UI・独自ドメインが必要 → カスタムフロントエンド
-                                            （通常は Plugin ± Docker STF と組み合わせ）
+                                            (通常は Plugin ± Docker STF と組み合わせ)
 ```
 
 ## パス別の比較
@@ -35,10 +35,10 @@ npx skills add d6e-ai/d6e-custom-frontend-skills --skill '*' -y
 |---|---|---|---|
 | **コンソールのみ** | 探索、データ投入、チームでのチャット活用 | 専用 UX、社外配布 | インスタンスにログイン |
 | **Plugin** | プロンプト・STF・WF・ポリシーを再現可能にパッケージ化して配布 | 独自の画面 | [Plugin ガイド](/ja-jp/guides/plugins/) |
-| **Docker STF** | 任意言語、重い計算、外部 API / DB への明示的接続 | 単純な SQL だけの処理（JS STF で足りる） | [Docker STF ガイド](/ja-jp/guides/docker-stf/) |
+| **Docker STF** | 任意言語、重い計算、外部 API / DB への明示的接続 | 単純な SQL だけの処理 (JS STF で足りる) | [Docker STF ガイド](/ja-jp/guides/docker-stf/) |
 | **カスタム FE** | タスク特化 UI、ブランディング、簡略フロー | 「コンソールで十分な」業務 | [カスタム FE ガイド](/ja-jp/guides/custom-frontend/) |
 
-カスタム FE を選ぶ場合でも、依存するテーブル・プロンプト・WF・STF は Plugin（必要なら Docker STF）側に置くのが一般的です。だからスキルもまとめて入れます。
+カスタム FE を選ぶ場合でも、依存するテーブル・プロンプト・WF・STF は Plugin (必要なら Docker STF) 側に置くのが一般的です。だからスキルもまとめて入れます。
 
 ## 推奨の始め方
 
