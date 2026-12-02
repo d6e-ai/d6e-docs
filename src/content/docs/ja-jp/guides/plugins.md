@@ -24,10 +24,10 @@ npx skills add d6e-ai/d6e-docker-stf-skills --skill '*' -y
 | `template.yaml` | マニフェスト。プロンプト、STF、WF、ポリシー、ファイル参照などを宣言 |
 | プロンプト | Markdown。チャットエージェントの振る舞いを規定 |
 | JS STF | QuickJS 上の純粋関数 |
-| Docker STF | コンテナ（詳細は [Docker STF](/ja-jp/guides/docker-stf/)） |
+| Docker STF | コンテナ (詳細は [Docker STF](/ja-jp/guides/docker-stf/)) |
 | Effect | 宣言的 HTTP 呼び出し |
 | ワークフロー | STF / Effect ステップのオーケストレーション |
-| ポリシー | テーブル ACL（デフォルト拒否） |
+| ポリシー | テーブル ACL (デフォルト拒否) |
 
 スキーマ: [schema/template.schema.json](https://github.com/d6e-ai/d6e-plugin-skills/blob/main/schema/template.schema.json)
 
@@ -45,4 +45,4 @@ npx skills add d6e-ai/d6e-docker-stf-skills --skill '*' -y
 
 ## カスタムフロントエンドとの関係
 
-Plugin はワークスペース側の振る舞いを用意し、カスタム FE はそれを消費します。同じリポジトリで `template.yaml` とフロントエンドを同居させる構成も一般的です。FE を触るならスキルもまとめて入れてください（[Agent Skills の入れ方](/ja-jp/guides/agent-skills/)）。切り分けは [開発パスの選び方](/ja-jp/getting-started/choosing-a-path/) を参照してください。
+Plugin はワークスペース側の振る舞いを用意し、カスタム FE はそれを消費します。同じリポジトリで `template.yaml` とフロントエンドを同居させる構成も一般的です。FE を触るならスキルもまとめて入れてください ([Agent Skills の入れ方](/ja-jp/guides/agent-skills/))。切り分けは [開発パスの選び方](/ja-jp/getting-started/choosing-a-path/) を参照してください。

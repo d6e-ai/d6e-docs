@@ -8,14 +8,14 @@ d6e を API / MCP / カスタムフロントエンドから使うときに押さ
 ## 全体像
 
 ```
-Workspace（分離の最上位）
-├─ Tables（SQL / ポリシー適用）
+Workspace (分離の最上位)
+├─ Tables (SQL / ポリシー適用)
 ├─ Policies & Policy Groups
 ├─ Workflows
-│   ├─ STF steps（計算）
-│   └─ Effect steps（外部 HTTP）
+│   ├─ STF steps (計算)
+│   └─ Effect steps (外部 HTTP)
 ├─ Files & Embeddings
-└─ Members（admin / member）
+└─ Members (admin / member)
 ```
 
 公開 API の入口はインスタンスの `/api/v1/*` です。詳細なエンドポイント一覧は [REST API](/ja-jp/reference/rest-api/) を参照してください。
@@ -50,7 +50,7 @@ Content-Type: application/json
 
 ### 論理名と物理プレフィックス
 
-クエリでは**論理テーブル名**（例: `invoices`）を書きます。実行時に自動でワークスペース用プレフィックスが付きます。
+クエリでは**論理テーブル名** (例: `invoices`) を書きます。実行時に自動でワークスペース用プレフィックスが付きます。
 
 | ルール | 詳細 |
 |---|---|
@@ -59,7 +59,7 @@ Content-Type: application/json
 | 1 リクエスト | **1 ステートメントのみ** |
 
 ```sql
--- あなたが書く SQL（論理名）
+-- あなたが書く SQL (論理名)
 SELECT id, amount FROM invoices;
 
 -- 実行時に書き換えられるイメージ
@@ -72,14 +72,14 @@ SELECT id, amount FROM …ws_<id>_invoices…;
 
 | 列 | 役割 |
 |---|---|
-| `id` | 主キー（UUIDv7 推奨） |
+| `id` | 主キー (UUIDv7 推奨) |
 | `created_at` | 作成日時 |
 | `updated_at` | 更新日時 |
 | `deleted_at` | 論理削除用。`DELETE` はソフトデリートになる |
 
 プレビュー用の `POST …/sql/preview` もあります。プレビューは変換後 SQL の確認向けで、**実行時ポリシーは評価しません**。認可の最終判定は execute 側です。
 
-DDL（`CREATE` / `ALTER` / `DROP` など）は **admin**、またはワークスペースに設定された **DDL ポリシーグループ**のメンバーだけが実行できます。権限がない場合は `DDL_FORBIDDEN` になります。
+DDL (`CREATE` / `ALTER` / `DROP` など) は **admin**、またはワークスペースに設定された **DDL ポリシーグループ**のメンバーだけが実行できます。権限がない場合は `DDL_FORBIDDEN` になります。
 
 ---
 
@@ -91,19 +91,19 @@ DDL（`CREATE` / `ALTER` / `DROP` など）は **admin**、またはワークス
 
 1. **deny** にマッチしたら拒否
 2. それ以外で **allow** にマッチしたら許可
-3. どちらにも当てはまらなければ拒否（デフォルト）
+3. どちらにも当てはまらなければ拒否 (デフォルト)
 
 ```
-リクエスト（誰 × どの表 × どの操作 × どの行）
+リクエスト (誰 × どの表 × どの操作 × どの行)
         │
         ▼
-   deny に当たる？ ──yes──► 拒否（POLICY_DENIED）
+   deny に当たる？ ──yes──► 拒否 (POLICY_DENIED)
         │ no
         ▼
    allow に当たる？ ──yes──► 許可
         │ no
         ▼
-      拒否（デフォルト）
+      拒否 (デフォルト)
 ```
 
 ### Policy Group
@@ -113,13 +113,13 @@ DDL（`CREATE` / `ALTER` / `DROP` など）は **admin**、またはワークス
 | フィールド | 意味 |
 |---|---|
 | `user_ids` | グループに属するユーザー |
-| `stf_ids` | グループに属する STF（自動化実行主体） |
+| `stf_ids` | グループに属する STF (自動化実行主体) |
 
 人間の操作はユーザーとして、ワークフロー内の STF 実行は STF として評価されます。同じテーブルでも「画面の利用者」と「バッチ用 STF」で別グループを割り当てられます。
 
 ### condition
 
-ポリシーには任意の **condition**（JSON フィルタ）を付けられます。条件に合う行だけ allow / deny の対象になります。condition は実行時に SQL 側へ注入され、呼び出し側が WHERE を省略してもサーバが絞り込みます。
+ポリシーには任意の **condition** (JSON フィルタ) を付けられます。条件に合う行だけ allow / deny の対象になります。condition は実行時に SQL 側へ注入され、呼び出し側が WHERE を省略してもサーバが絞り込みます。
 
 代表的な `operation` 例:
 
@@ -129,7 +129,7 @@ DDL（`CREATE` / `ALTER` / `DROP` など）は **admin**、またはワークス
 | `ddl` | スキーマ変更 |
 | `storage_read` / `storage_write` | ファイル |
 
-ポリシー違反の execute は `403` + `POLICY_DENIED` です（未ログインの 401 とは区別してください）。
+ポリシー違反の execute は `403` + `POLICY_DENIED` です (未ログインの 401 とは区別してください)。
 
 ---
 
@@ -140,7 +140,7 @@ DDL（`CREATE` / `ALTER` / `DROP` など）は **admin**、またはワークス
 | ステップ種別 | 役割 |
 |---|---|
 | **STF** | 計算・変換・業務ロジック |
-| **Effect** | 外部 HTTP 呼び出し（プリセット定義） |
+| **Effect** | 外部 HTTP 呼び出し (プリセット定義) |
 
 ```
 [Input]
@@ -155,11 +155,11 @@ DDL（`CREATE` / `ALTER` / `DROP` など）は **admin**、またはワークス
 [Output]
 ```
 
-### STF（State Transition Function）
+### STF (State Transition Function)
 
 | ランタイム | 用途の目安 |
 |---|---|
-| JavaScript（QuickJS） | 軽い変換・バリデーション |
+| JavaScript (QuickJS) | 軽い変換・バリデーション |
 | Docker | 任意言語・重い処理・明示的な依存 |
 
 ワークフローに載せず、単体で試すときは **instant-run** を使います。
@@ -208,13 +208,13 @@ X-Workspace-ID: <workspace-uuid>
 
 ## Embeddings
 
-セマンティック検索用のベクトル埋め込みです。モデル経路はインスタンス側（Gemini 系モデル + pgvector）で、カスタムアプリにプロバイダ API キーを置く必要はありません。
+セマンティック検索用のベクトル埋め込みです。モデル経路はインスタンス側 (Gemini 系モデル + pgvector) で、カスタムアプリにプロバイダ API キーを置く必要はありません。
 
 | 面 | 対象 | 完了の仕方 |
 |---|---|---|
-| **Column** | SQL テーブルのテキスト列 | 同期（generate が完了まで待つ） |
-| **File** | アップロード済みファイル | **非同期**（status をポーリング） |
-| **Table row** | テーブル行の JSON 表現 | **非同期**（status をポーリング） |
+| **Column** | SQL テーブルのテキスト列 | 同期 (generate が完了まで待つ) |
+| **File** | アップロード済みファイル | **非同期** (status をポーリング) |
+| **Table row** | テーブル行の JSON 表現 | **非同期** (status をポーリング) |
 
 ```mermaid
 flowchart TB
@@ -222,7 +222,7 @@ flowchart TB
   req["embed リクエスト"]
   sync["sync · column"]
   async["async · file / table<br/>pending → processing → completed"]
-  search["ベクトル検索（類似度）"]
+  search["ベクトル検索 (類似度)"]
 
   update --> req
   req --> sync
@@ -232,7 +232,7 @@ flowchart TB
 ```
 
 <details>
-<summary>テキスト版（ASCII）</summary>
+<summary>テキスト版 (ASCII)</summary>
 
 ```
 アップロード / 行更新
@@ -241,11 +241,11 @@ flowchart TB
   embed リクエスト
         │
    ┌────┴────┐
-   │ sync    │ async（file / table）
+   │ sync    │ async (file / table)
    │ column  │  → pending → processing → completed
    └────┬────┘
         ▼
-   ベクトル検索（類似度）
+   ベクトル検索 (類似度)
 ```
 
 </details>

@@ -3,7 +3,7 @@ title: d6e とは
 description: インスタンス・ワークスペース・中央アカウントサイト・公開 API の関係を俯瞰する。
 ---
 
-d6e は**セルフホスト可能な AI ワークプラットフォーム**です。インスタンスを自社環境（オンプレミスまたはプライベートクラウド）にデプロイし、その中でワークスペースをホストします。AI エージェントはチャットコンソール、MCP、または REST API 経由で同じ能力を使います。
+d6e は**セルフホスト可能な AI ワークプラットフォーム**です。インスタンスを自社環境 (オンプレミスまたはプライベートクラウド) にデプロイし、その中でワークスペースをホストします。AI エージェントはチャットコンソール、MCP、または REST API 経由で同じ能力を使います。
 
 ## 3 つの登場人物
 
@@ -18,7 +18,7 @@ flowchart LR
 ```
 
 <details>
-<summary>テキスト版（ASCII）</summary>
+<summary>テキスト版 (ASCII)</summary>
 
 ```
 ┌────────────────────────────────┐
@@ -50,11 +50,11 @@ flowchart LR
 
 ## ワークスペースに束ねられているもの
 
-- PostgreSQL ベースのワークスペース DB（`user_data` スキーマ）
-- ファイルストレージ（アップロード、生成レポート、Google Drive 同期）
-- STF（State Transition Function — ビジネスロジック）
+- PostgreSQL ベースのワークスペース DB (`user_data` スキーマ)
+- ファイルストレージ (アップロード、生成レポート、Google Drive 同期)
+- STF (State Transition Function — ビジネスロジック)
 - ワークフローとスケジュール
-- SaaS 認証情報（freee、Money Forward、Google Workspace、Salesforce、Notion、Box、GitHub、Chatwork、Zendesk など）
+- SaaS 認証情報 (freee、Money Forward、Google Workspace、Salesforce、Notion、Box、GitHub、Chatwork、Zendesk など)
 - AI エージェントが上記を操作するチャットコンソール
 
 ## 「すべてが公開 API」の意味
@@ -64,7 +64,7 @@ flowchart LR
 | 面 | 用途 |
 |---|---|
 | REST `/api/v1/*` | スクリプト・バックエンド・カスタム FE から直接呼ぶ |
-| MCP `d6e_*`（約 96 ツール） | ローカル AI エージェント / 内蔵チャットと同じツール一式 |
+| MCP `d6e_*` (約 96 ツール) | ローカル AI エージェント / 内蔵チャットと同じツール一式 |
 | コンソール | 上記 REST / MCP のクライアントとして動く Web UI |
 
 ## 次に読むページ

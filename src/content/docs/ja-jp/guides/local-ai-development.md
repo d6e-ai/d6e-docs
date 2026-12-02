@@ -17,7 +17,7 @@ flowchart LR
 ```
 
 <details>
-<summary>テキスト版（ASCII）</summary>
+<summary>テキスト版 (ASCII)</summary>
 
 ```
 ┌────────────────────┐        ┌────────────────────────────────────┐
@@ -31,9 +31,9 @@ flowchart LR
 
 このページは要約です。手順の全文・差分・トラブルシュートは原典を参照してください。
 
-> 原典（正）: [local-ai-development.ja.md](https://github.com/d6e-ai/d6e-plugin-skills/blob/main/docs/local-ai-development.ja.md)
+> 原典 (正): [local-ai-development.ja.md](https://github.com/d6e-ai/d6e-plugin-skills/blob/main/docs/local-ai-development.ja.md)
 
-## 0. Agent Skills を入れる（推奨）
+## 0. Agent Skills を入れる (推奨)
 
 設計や質問、Plugin / Docker STF / カスタム FE の実装をエージェントに任せる場合は、先にスキルを入れてください。**迷ったら全部**です。
 
@@ -45,11 +45,11 @@ npx skills add d6e-ai/d6e-custom-frontend-skills --skill '*' -y
 
 詳細は [Agent Skills の入れ方](/ja-jp/guides/agent-skills/) を参照してください。
 
-## 1. API キーを発行する（約 1 分）
+## 1. API キーを発行する (約 1 分)
 
-1. コンソール（`${D6E_BASE_URL}`）にログイン
-2. アバター → **APIキー**（`/{locale}/user/api-keys`）
-3. キーを作成し、表示された `d6e_…` をコピー（一度きり）
+1. コンソール (`${D6E_BASE_URL}`) にログイン
+2. アバター → **APIキー** (`/{locale}/user/api-keys`)
+3. キーを作成し、表示された `d6e_…` をコピー (一度きり)
 
 動作確認:
 
@@ -60,9 +60,9 @@ curl -s ${D6E_BASE_URL}/api/v1/workspaces \
 
 API キーはユーザーアカウントに紐づき、ワークスペースメンバーシップを引き継ぎます。ワークスペーススコープのエンドポイントには `X-Workspace-ID` を付けます。
 
-## 2. MCP に接続する（推奨）
+## 2. MCP に接続する (推奨)
 
-インスタンスは MCP を HTTP モードで公開しています（デフォルト **ポート 8081**、パス `/mcp`）。
+インスタンスは MCP を HTTP モードで公開しています (デフォルト **ポート 8081**、パス `/mcp`)。
 
 **Cursor** — `.cursor/mcp.json`:
 
@@ -89,15 +89,15 @@ API キーはユーザーアカウントに紐づき、ワークスペースメ�
 
 | テストしたいもの | 実行場所 | 方法 |
 |---|---|---|
-| ワークスペース SQL | リモート（実 DB） | `POST .../sql` または `d6e_sql` |
-| JS STF | リモート（QuickJS） | `POST .../stfs/instant-run` または `d6e_instant_run_stf` |
+| ワークスペース SQL | リモート (実 DB) | `POST .../sql` または `d6e_sql` |
+| JS STF | リモート (QuickJS) | `POST .../stfs/instant-run` または `d6e_instant_run_stf` |
 | Docker STF のロジック | **ローカル** `docker run` | stdin/stdout JSON。統合時は `api_url` を実インスタンスへ |
 | SaaS 呼び出し | リモート | `POST .../saas-proxy` または `d6e_call_external_api` |
 | ワークフロー | リモート | `POST .../workflows/{id}/execute` または `d6e_execute_workflow` |
 
 ## 4. Plugin / フロントエンドとの切り分け
 
-- **本ガイドの範囲:** ワークスペースの中身（Plugin）の開発・テスト
+- **本ガイドの範囲:** ワークスペースの中身 (Plugin) の開発・テスト
 - **カスタムフロントエンド:** 独立 Web アプリ。関係の説明は [カスタムフロントエンド](/ja-jp/guides/custom-frontend/) と [frontend-and-instance.ja.md](https://github.com/d6e-ai/d6e-custom-frontend-skills/blob/main/docs/frontend-and-instance.ja.md)
 
 ## 次のステップ
