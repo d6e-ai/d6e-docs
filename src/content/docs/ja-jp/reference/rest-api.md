@@ -123,7 +123,7 @@ d6e インスタンスの公開 HTTP API は `/api/v1/*` です。JWT または 
 | --- | --- |
 | DDL | ワークスペース admin、または `ddl_policy_group_id` 所属 |
 | DML (SELECT / INSERT / UPDATE / DELETE) | 行レベルポリシー (allow / deny + condition) |
-| Soft delete | `deleted_at` 列があるテーブルの DELETE は soft delete 化 |
+| DELETE | 行を物理削除します。`deleted_at` 列があっても論理削除にはなりません |
 
 ### レスポンス例
 
@@ -440,6 +440,10 @@ PATCH の `user_ids` / `stf_ids` は**全置換**です。
 ## SaaS Proxy
 
 どちらも Bearer。`workspace_id` は JSON body。Authorization 等の上書きは不可。
+
+- `provider` に指定できるのは `freee`、`google_workspace`、`chatwork`、`notion`、`github`、`box`、`moneyforward_cloud`、`moneyforward_expense`、`salesforce`、`zendesk` だけです。そのワークスペースに認証情報が登録されている必要があります。任意の URL には使えません。
+- 利用者の資格情報 (ログインのトークンまたは API キー) が必要です。STF のトークンで呼ぶと 403 になります。
+- 任意の外部 API を呼ぶときは [Effect](/ja-jp/concepts/core-concepts/#effect) を使います。
 
 ### POST `/api/v1/saas-proxy`
 

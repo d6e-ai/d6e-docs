@@ -66,16 +66,19 @@ SELECT id, amount FROM invoices;
 SELECT id, amount FROM …ws_<id>_invoices…;
 ```
 
-### System columns
+### No automatic columns
 
-`CREATE TABLE` adds these system columns:
+`CREATE TABLE` only prefixes the table name and validates columns and constraints. It does not add `id`, `created_at`, or any other column, so declare the columns you need yourself. Prefer `uuidv7()` for primary keys.
 
-| Column | Role |
-|---|---|
-| `id` | Primary key (UUIDv7 recommended) |
-| `created_at` | Created timestamp |
-| `updated_at` | Updated timestamp |
-| `deleted_at` | Soft-delete marker; `DELETE` becomes a soft delete |
+```sql
+CREATE TABLE invoices (
+  id UUID PRIMARY KEY DEFAULT uuidv7(),
+  amount NUMERIC NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+```
+
+`DELETE` removes rows physically. A `deleted_at` column does not turn it into a soft delete. If you need soft deletes, add your own `deleted_at` column and set it with `UPDATE … SET deleted_at = now()` (this requires an update policy).
 
 There is also `POST …/sql/preview` for inspecting rewritten SQL. Preview does **not** evaluate runtime policies — authorization is decided on execute.
 
