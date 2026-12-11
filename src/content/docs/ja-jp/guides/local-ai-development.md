@@ -92,7 +92,7 @@ API キーはユーザーアカウントに紐づき、ワークスペースメ�
 | ワークスペース SQL | リモート (実 DB) | `POST .../sql` または `d6e_sql` |
 | JS STF | リモート (QuickJS) | `POST .../stfs/instant-run` または `d6e_instant_run_stf` |
 | Docker STF のロジック | **ローカル** `docker run` | stdin/stdout JSON。統合時は `api_url` を実インスタンスへ |
-| SaaS 呼び出し | リモート | `POST .../saas-proxy` または `d6e_call_external_api` |
+| SaaS 呼び出し (認証情報を登録した SaaS のみ) | リモート | `POST /api/v1/saas-proxy` または `d6e_call_external_api` |
 | ワークフロー | リモート | `POST .../workflows/{id}/execute` または `d6e_execute_workflow` |
 
 ## 4. Plugin / フロントエンドとの切り分け

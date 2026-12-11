@@ -123,7 +123,7 @@ Logical table names are limited to 23 characters. Prefer `uuidv7()` for primary 
 | --- | --- |
 | DDL | Workspace admin, or member of `ddl_policy_group_id` |
 | DML (SELECT / INSERT / UPDATE / DELETE) | Row-level policies (allow / deny + condition) |
-| Soft delete | DELETE on tables with `deleted_at` is rewritten to soft delete |
+| DELETE | Removes rows physically. A `deleted_at` column does not turn it into a soft delete |
 
 ### Response examples
 
@@ -440,6 +440,10 @@ Fetch chart data separately by running `sql_query` via `POST …/sql`.
 ## SaaS Proxy
 
 Both require Bearer. Put `workspace_id` in the JSON body. Authorization and similar headers cannot be overridden.
+
+- `provider` must be one of `freee`, `google_workspace`, `chatwork`, `notion`, `github`, `box`, `moneyforward_cloud`, `moneyforward_expense`, `salesforce`, or `zendesk`, with credentials registered for the workspace. It cannot call arbitrary URLs.
+- A user credential (login token or API key) is required. Calls made with an STF token return 403.
+- To call any other external API, use an [Effect](/en-us/concepts/core-concepts/#effect).
 
 ### POST `/api/v1/saas-proxy`
 

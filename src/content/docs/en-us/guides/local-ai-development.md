@@ -92,7 +92,7 @@ See [MCP tools](/en-us/reference/mcp-tools/) for the full catalog.
 | Workspace SQL | Remote (real DB) | `POST .../sql` or `d6e_sql` |
 | JS STF | Remote (QuickJS) | `POST .../stfs/instant-run` or `d6e_instant_run_stf` |
 | Docker STF logic | **Local** `docker run` | stdin/stdout JSON; point `api_url` at the live instance for integration |
-| SaaS calls | Remote | `POST .../saas-proxy` or `d6e_call_external_api` |
+| SaaS calls (registered SaaS providers only) | Remote | `POST /api/v1/saas-proxy` or `d6e_call_external_api` |
 | Workflows | Remote | `POST .../workflows/{id}/execute` or `d6e_execute_workflow` |
 
 ## 4. Plugin vs frontend scope

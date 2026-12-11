@@ -38,7 +38,7 @@ Practical consequences:
 | Custom frontend | An independent web app | Already outside d6e |
 | Plugin | `template.yaml` + the files above | Human-readable declaration |
 
-What d6e itself provides is the **glue**: authentication, membership, credential storage, policy enforcement, audit logging, scheduling, and orchestration. Migration cost is bounded to the glue — your logic, data, and prompts move as-is.
+What d6e itself provides is the **glue**: authentication, membership, credential storage, policy enforcement, audit logging, and orchestration. Migration cost is bounded to the glue — your logic, data, and prompts move as-is.
 
 ## Principle 4: Adopt incrementally
 

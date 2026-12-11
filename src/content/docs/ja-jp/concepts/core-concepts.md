@@ -66,16 +66,19 @@ SELECT id, amount FROM invoices;
 SELECT id, amount FROM …ws_<id>_invoices…;
 ```
 
-### システム列
+### 列は自動で付かない
 
-`CREATE TABLE` 時、次のシステム列が付与されます。
+`CREATE TABLE` はテーブル名に接頭辞を付け、列と制約を検査するだけです。`id` や `created_at` などの列は足しません。必要な列は自分で宣言してください。主キーは `uuidv7()` を推奨します。
 
-| 列 | 役割 |
-|---|---|
-| `id` | 主キー (UUIDv7 推奨) |
-| `created_at` | 作成日時 |
-| `updated_at` | 更新日時 |
-| `deleted_at` | 論理削除用。`DELETE` はソフトデリートになる |
+```sql
+CREATE TABLE invoices (
+  id UUID PRIMARY KEY DEFAULT uuidv7(),
+  amount NUMERIC NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+```
+
+`DELETE` は行を物理削除します。`deleted_at` 列があっても論理削除にはなりません。論理削除が必要なときは `deleted_at` 列を自分で作り、`UPDATE … SET deleted_at = now()` で値を入れます (この場合は update のポリシーが必要です)。
 
 プレビュー用の `POST …/sql/preview` もあります。プレビューは変換後 SQL の確認向けで、**実行時ポリシーは評価しません**。認可の最終判定は execute 側です。
 
