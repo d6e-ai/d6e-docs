@@ -54,7 +54,7 @@ flowchart LR
 - File storage (uploads, generated reports, Google Drive sync)
 - STFs (State Transition Functions — business logic)
 - Workflows
-- SaaS credentials (freee, Money Forward, Google Workspace, Salesforce, Notion, Box, GitHub, Chatwork, Zendesk, …)
+- SaaS credentials (freee, Money Forward, Google Workspace, Notion, Box, GitHub, Chatwork, Zendesk, …)
 - A chat console where the AI agent operates on all of the above
 
 Scheduled runs (natural-language instructions executed at set times) are configured on the central account site ([www.d6e.ai](https://www.d6e.ai)), not inside the workspace.
