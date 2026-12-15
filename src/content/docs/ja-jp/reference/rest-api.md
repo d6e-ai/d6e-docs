@@ -441,7 +441,7 @@ PATCH の `user_ids` / `stf_ids` は**全置換**です。
 
 どちらも Bearer。`workspace_id` は JSON body。Authorization 等の上書きは不可。
 
-- `provider` に指定できるのは `freee`、`google_workspace`、`chatwork`、`notion`、`github`、`box`、`moneyforward_cloud`、`moneyforward_expense`、`salesforce`、`zendesk` だけです。そのワークスペースに認証情報が登録されている必要があります。任意の URL には使えません。
+- `provider` に指定できるのは `freee`、`google_workspace`、`chatwork`、`notion`、`github`、`box`、`moneyforward_cloud`、`moneyforward_expense`、`zendesk` だけです。そのワークスペースに認証情報が登録されている必要があります。任意の URL には使えません。
 - 利用者の資格情報 (ログインのトークンまたは API キー) が必要です。STF のトークンで呼ぶと 403 になります。
 - 任意の外部 API を呼ぶときは [Effect](/ja-jp/concepts/core-concepts/#effect) を使います。
 

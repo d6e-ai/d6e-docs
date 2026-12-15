@@ -441,7 +441,7 @@ Fetch chart data separately by running `sql_query` via `POST …/sql`.
 
 Both require Bearer. Put `workspace_id` in the JSON body. Authorization and similar headers cannot be overridden.
 
-- `provider` must be one of `freee`, `google_workspace`, `chatwork`, `notion`, `github`, `box`, `moneyforward_cloud`, `moneyforward_expense`, `salesforce`, or `zendesk`, with credentials registered for the workspace. It cannot call arbitrary URLs.
+- `provider` must be one of `freee`, `google_workspace`, `chatwork`, `notion`, `github`, `box`, `moneyforward_cloud`, `moneyforward_expense`, or `zendesk`, with credentials registered for the workspace. It cannot call arbitrary URLs.
 - A user credential (login token or API key) is required. Calls made with an STF token return 403.
 - To call any other external API, use an [Effect](/en-us/concepts/core-concepts/#effect).
 

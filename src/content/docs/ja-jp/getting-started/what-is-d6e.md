@@ -54,7 +54,7 @@ flowchart LR
 - ファイルストレージ (アップロード、生成レポート、Google Drive 同期)
 - STF (State Transition Function — ビジネスロジック)
 - ワークフロー
-- SaaS 認証情報 (freee、Money Forward、Google Workspace、Salesforce、Notion、Box、GitHub、Chatwork、Zendesk など)
+- SaaS 認証情報 (freee、Money Forward、Google Workspace、Notion、Box、GitHub、Chatwork、Zendesk など)
 - AI エージェントが上記を操作するチャットコンソール
 
 定期実行 (決まった時刻に自然文の指示を実行する機能) は、ワークスペースではなく中央アカウントサイト ([www.d6e.ai](https://www.d6e.ai)) で設定します。
